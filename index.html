@@ -1525,7 +1525,7 @@ const CO = {
   conf:"This letter and any attachments are confidential and intended solely for the use of the named recipient(s). If you have received it in error, please notify the sender immediately and permanently delete or destroy all copies."
 };
 // Stamped on screen so an old copy of this file is obvious at a glance.
-const BUILD = "2026.12.10a";
+const BUILD = "2026.12.10b";
 const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const $ = id => document.getElementById(id);
 const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2213,17 +2213,24 @@ function mediaKey(){
 }
 
 let _adCache = {k:"\u0000", v:""};
-function anchorDigest(ctx, sg){
-  const ids = (MODE === "form" && sg) ? anchorIds(currentForm(), sg) : ctx.anchor;
+// Paper size is not part of what a signature stands behind: the words are the same
+// on Letter, A4 or Long, so a signed document can change size and keep its seal.
+// Seals made before this carried the paper size; passing legacyPaper rebuilds
+// that older digest so they still verify, at whatever size they're shown now.
+function anchorDigest(ctx, sg, legacyPaper){
+  const old = legacyPaper !== undefined;
+  const ids = ((MODE === "form" && sg) ? anchorIds(currentForm(), sg) : ctx.anchor)
+    .filter(id => id !== "paper" || old);
   const k = ids.map(id => id === "@media"
     ? "@media=" + mediaKey()
+    : id === "paper" ? "paper=" + legacyPaper
     : id + "=" + (ctx.data ? (ctx.data[id] || "") : (fieldEl(ctx, id) ? fieldEl(ctx, id).value : ""))
   ).filter(x => x !== "po_date2=" && x !== "po_dest=")   // an empty end date leaves older seals as they were
    .filter(x => !/^in_/.test(x) || $("ltype").value === "incentive")   // incentive fields only seal incentive letters
    .filter(x => !/^sv_/.test(x) || $("ltype").value === "storevisit")
    .filter(x => !/^dc_/.test(x) || $("ltype").value === "discount")
    .join("\u0001") +
-    (MODE === "form" && !currentForm().fixed ? "\u0001@paper=" + $("formpaper").value : "");
+    (old && MODE === "form" && !currentForm().fixed ? "\u0001@paper=" + legacyPaper : "");
   if(_adCache.k === k) return _adCache.v;        // hashed once per set of answers
   _adCache = {k, v: sha256(k)};
   return _adCache.v;
@@ -2314,7 +2321,8 @@ function sigState(key){
   const nm = signerName(sg, ctx.data);
   const ok = s._ok !== false;
   const nameDrift = !!(s.locked && s.nameAt && s.nameAt !== nm);
-  const formDrift = !!(s.locked && s.av && s.av !== anchorDigest(ctx, sg));
+  const formDrift = !!(s.locked && s.av && s.av !== anchorDigest(ctx, sg) &&
+    !Object.keys(PAPER).some(pp => s.av === anchorDigest(ctx, sg, pp)));
   return {s, sg, nm, ok, nameDrift, formDrift, drift: nameDrift || formDrift};
 }
 
@@ -2407,7 +2415,6 @@ function lockBoundFields(){
 
   if(MODE === "form"){
     ctx.anchor.forEach(id => freeze(fieldEl(ctx, id)));
-    if(!currentForm().fixed) freeze($("formpaper"));
     // Everything the signers own is frozen too, except for signatories who
     // have not signed yet — they still need to type their name and date.
     const pending = new Set();
@@ -2427,7 +2434,7 @@ function lockBoundFields(){
       if(el.id && open.has(el.id)) return;
       freeze(el);
     });
-    freeze($("paper")); freeze($("lpick"));        // these live on the title card now
+    freeze($("lpick"));                             // paper size stays free: the seal doesn't cover it
     card.classList.add("locked");
   }
 
