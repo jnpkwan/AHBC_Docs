@@ -1012,6 +1012,12 @@ body .side .tab.on{background:transparent}
 .ppf textarea:focus{border-color:#22A749}
 .ppf :disabled{color:#8A8A8A}
 .ppn{font-size:11.5px;color:#8A5A00}
+.pp .ppn{display:block;margin-top:6px;font:400 12px/1.45 var(--sans);letter-spacing:0;text-transform:none;color:#8A5A00}
+.pp .ppedit{align-self:flex-start;width:max-content !important}
+.ppedit,.lbedit{all:unset;cursor:pointer;display:inline-block;margin-top:8px;padding:7px 12px;border-radius:999px;
+  background:#8A5A00;color:#fff;font:800 9.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase}
+.lbedit{margin:6px 0 0 4px}
+.ppedit:hover,.lbedit:hover{background:#6E4800}
 .pp .f.wide{margin:0}
 /* quick clear: an × in any filled box, and Clear for a box with several fields */
 .ppw{position:relative;display:block}
@@ -1117,6 +1123,9 @@ body.pagemode #blk.red{background:#FCEBEA;box-shadow:0 10px 28px rgba(165,42,36,
   #pbar .pbpaper select{font:400 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--navy);border:0;border-bottom:1.5px solid #DDDDDD;padding:5px 2px;background:transparent;width:auto;max-width:150px}
   #pfields{padding:10px 13px;border-radius:8px;border:1.5px solid #DDDDDD;background:#fff;color:var(--navy);font:800 9.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
   #pfields:hover,#pfields.on{border-color:#22A749;background:var(--band)}
+  #pedit{padding:10px 13px;border-radius:8px;border:1.5px solid #E8C27A;background:#FFF8E6;color:#8A5A00;font:800 9.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  #pedit:hover{background:#FFEFC7}
+  [data-theme="dark"] #pedit{background:#2A2210;color:#F2C46B;border-color:#6B5320}
   #pact .actions{display:flex;flex-wrap:nowrap;gap:8px;margin:0;align-items:center}
   #pact .actions button{padding:10px 10px;font-size:9.5px;letter-spacing:.08em;width:auto;white-space:nowrap}
   body.pagemode .sheets{padding-bottom:120px}
@@ -1516,7 +1525,7 @@ const CO = {
   conf:"This letter and any attachments are confidential and intended solely for the use of the named recipient(s). If you have received it in error, please notify the sender immediately and permanently delete or destroy all copies."
 };
 // Stamped on screen so an old copy of this file is obvious at a glance.
-const BUILD = "2026.11.18c";
+const BUILD = "2026.12.10a";
 const MONTHS=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"];
 const $ = id => document.getElementById(id);
 const esc = s => (s||"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -2242,14 +2251,58 @@ function verifySeals(){
 // Signatures run in order. A signatory's slot and name stay shut until
 // everyone ahead of them has sealed, so nobody can approve a request the
 // requester has not actually made yet.
+// A form passes from signer to signer as a saved file, so each signature must be
+// sealed before the next is taken. A letter seals when it goes out (print or
+// PDF), so its second signature only needs the first one attached.
+const signedFor = (ctx, k) => !!(ctx.store[k] && (MODE === "letter" ? ctx.store[k].data : ctx.store[k].locked));
 function sigReady(ctx, sg){
-  return (sg.needs || []).every(k => ctx.store[k] && ctx.store[k].locked);
+  return (sg.needs || []).every(k => signedFor(ctx, k));
 }
 function blockedBy(ctx, sg){
   return (sg.needs || [])
-    .filter(k => !(ctx.store[k] && ctx.store[k].locked))
+    .filter(k => !signedFor(ctx, k))
     .map(k => (signerOf(ctx, k) || {}).label || k);
 }
+// Seal every attached, unsealed signature now — bound to the document exactly as
+// it stands at this moment (name, content and time are taken now, not when the
+// image was attached, so edits made in between never break a fresh seal).
+function sealNow(ctx, only){
+  const fresh = [];
+  ctx.signers.forEach(sg => {
+    if(only && !only.includes(sg.k)) return;
+    const s = ctx.store[sg.k];
+    if(!s || !s.data || s.locked) return;
+    s.at = stampTime(); s.nameAt = signerName(sg, ctx.data); s.av = anchorDigest(ctx, sg);
+    s.seal = sealOf(s, ctx, sg.k, s.nameAt); s.locked = true;
+    fresh.push(sg.k);
+  });
+  if(fresh.length){ verifySeals(); drawFSigs(); lockBoundFields(); generate(false); }
+  return fresh;
+}
+// Letters seal at the moment they go out.
+function sealForOutput(stamp){
+  if(MODE !== "letter") return;
+  const ctx = sealCtx(), fresh = sealNow(ctx);
+  if(fresh.length && stamp) setTimeout(() => stampSeals(fresh, ctx), 60);
+}
+const letterSealed = () => MODE === "letter" && ["main","ap"].some(k => SIGS[k] && SIGS[k].data && SIGS[k].locked);
+// Edit letter: the way back into a signed letter. The signatures come off —
+// a changed letter can never carry the old ones — and everything written stays.
+// The file saved earlier still holds the signed copy.
+function editLetter(){
+  if(!letterSealed()) return;
+  if(!confirm("Edit this letter?\n\nThis takes the signature off so the letter can be changed. " +
+    "Everything you wrote stays as it is.\n\nWhen you're done, attach the signature again — " +
+    "it seals when you print or save the PDF. Any file you saved before keeps its signed copy.")) return;
+  SIGS.main = null; SIGS.ap = null;
+  ["sigmainfile","sigapfile"].forEach(id => { if($(id)) $(id).value = ""; });
+  closePop();
+  drawFSigs(); lockBoundFields(); generate(false);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".lbedit,#pedit,.ppedit");
+  if(b){ e.preventDefault(); editLetter(); }
+});
 
 function signerName(sg, data){
   try { return (sg.name ? sg.name(data) : "") || ""; } catch(e){ return ""; }
@@ -2287,8 +2340,9 @@ async function addFSig(key, file){
   }
   const cur = ctx.store[key];
   if(cur && cur.locked){
-    alert("That signature is sealed and can't be replaced.\n\n" +
-      "If this is the wrong document, Clear all starts a new one. The saved file keeps the signed copy.");
+    alert("That signature is sealed and can't be replaced.\n\n" + (MODE === "letter"
+      ? "To change the letter or its signature, use Edit letter: it takes the signature off and keeps everything you wrote."
+      : "If this is the wrong document, Clear all starts a new one. The saved file keeps the signed copy."));
     return;
   }
   try {
@@ -2415,8 +2469,10 @@ function lockBar(ctx, sealed, anySealed){
   } else {
     txt = `<b>\u{1F512} Signed by ${sealed.map(sg => esc(sg.label)).join(", ")}.</b> `;
     if(!open.length && !later.length){
-      txt += "Every signature on this document is sealed and none of them can be removed. " +
-        "To reuse it, Clear all starts a new one \u2014 the saved file keeps this signed copy.";
+      txt += MODE === "letter"
+        ? "The letter is locked. To change anything, <b>Edit letter</b> takes the signature off and keeps everything you wrote \u2014 sign it again when you\u2019re done."
+        : "Every signature on this document is sealed and none of them can be removed. " +
+          "To reuse it, Clear all starts a new one \u2014 the saved file keeps this signed copy.";
     } else if(MODE === "form"){
       txt += "The form is locked. " + (open.length
         ? "Next to sign: <b>" + open.map(sg => esc(sg.label)).join(" and ") +
@@ -2428,14 +2484,15 @@ function lockBar(ctx, sealed, anySealed){
     } else {
       txt += "The letter is locked. " + (open.length
         ? "Next to sign: <b>" + open.map(sg => esc(sg.label)).join(" and ") +
-          "</b> \u2014 add your name, sign, save, and pass it on."
-        : "Waiting on " + later.map(sg => esc(sg.label)).join(" and ") + ".");
+          "</b> \u2014 add your name, sign, then print or save the PDF."
+        : "Waiting on " + later.map(sg => esc(sg.label)).join(" and ") + ".") +
+        " To change the letter itself, <b>Edit letter</b> takes the signatures off and keeps everything you wrote.";
     }
   }
   const b = document.createElement("div");
   b.id = "doclock";
   b.className = "lockbar";
-  b.innerHTML = txt;
+  b.innerHTML = txt + (MODE === "letter" && anySealed ? ` <button type="button" class="lbedit">Edit letter</button>` : "");
   card.insertBefore(b, card.firstChild);
 }
 
@@ -2459,7 +2516,7 @@ function drawFSigs(){
             : "Sealed " + esc(sealDate(s.at)) + " · " + fingerprint(s.seal)}</span></span>`;
     } else if(s){
       el.innerHTML = `<img src="${s.data}" style="aspect-ratio:${s.w}/${s.h}" alt="">
-        <span class="nm">${esc(s.file || s.name || "Signature")} · seals on save</span>
+        <span class="nm">${esc(s.file || s.name || "Signature")} · ${MODE === "letter" ? "seals when printed or saved as PDF" : "seals on save"}</span>
         <button type="button" class="x" data-a="drop" title="Remove">×</button>`;
     } else if(!sigReady(ctx, sg)){
       el.className = "slot waiting";
@@ -5032,14 +5089,13 @@ function draftName(){
 }
 
 function saveDraft(){
-  // Saving is the act that locks a seal: from here on the signature and the
-  // name it is bound to travel together and neither can be quietly changed.
+  // Saving a form seals its signatures: the saved file is what travels from one
+  // signer to the next. A letter seals when it is printed or saved as a PDF —
+  // or here, if it is going to a second signer who still has to sign.
   const ctx = sealCtx();
-  const fresh = [];
-  ctx.signers.forEach(sg => {
-    const s = ctx.store[sg.k];
-    if(s && s.data && !s.locked){ s.locked = true; fresh.push(sg.k); }
-  });
+  const handoff = MODE === "letter" && !/^(pullout|discount)$/.test($("ltype").value) &&
+    $("apname").value.trim() && SIGS.main && SIGS.main.data && !(SIGS.ap && SIGS.ap.data);
+  const fresh = MODE === "form" ? sealNow(ctx) : handoff ? sealNow(ctx, ["main"]) : [];
   drawFSigs();
   lockBoundFields();
   generate();
@@ -5075,7 +5131,9 @@ function loadDraft(file){
     document.querySelectorAll("[data-typed],[data-auto]").forEach(x => { delete x.dataset.typed; delete x.dataset.auto; });
     SIGS.main = (d.sigs && d.sigs.main) || null;
     SIGS.ap = (d.sigs && d.sigs.ap) || null;
-    ["main","ap"].forEach(k => { if(SIGS[k] && SIGS[k].data) SIGS[k].locked = true; });
+    // A letter draft may carry a signature that hasn't sealed yet (it seals on print);
+    // anything saved before that rule came in was sealed on save and says so.
+    ["main","ap"].forEach(k => { if(SIGS[k] && SIGS[k].data) SIGS[k].locked = SIGS[k].locked !== false; });
     FIELDS.forEach(f => { if(typeof d[f] === "string") $(f).value = d[f];
       else if(f === "po_date2" || f === "po_dest") $(f).value = ""; });          // drafts from before the range
     if(!$("ltype").value) $("ltype").value = "general";        // drafts from before letter types
@@ -5494,7 +5552,7 @@ $("lpick").addEventListener("change", e => {
 ["po_to","po_branch","po_dest","po_addr","po_date","po_date2","po_other","po_rep","po_repdesig","name","pos"]
   .forEach(id => $(id).addEventListener("input", poCheck));
 $("gen").addEventListener("click", () => { generate(true); feedPages(); });
-$("prt").addEventListener("click", () => { if(!readyToOutput()) return; if(!$("sheets").children.length) generate(); window.print(); });
+$("prt").addEventListener("click", () => { if(!readyToOutput()) return; sealForOutput(false); if(!$("sheets").children.length) generate(); window.print(); });
 
 /* ---------- exact-size PDF ----------
    A print dialog picks its own paper and ignores what the page asks for, so a
@@ -5659,6 +5717,7 @@ function activePaper(){
 
 async function savePDF(){
   if(!outputGate("pdf", () => savePDF())) return;
+  sealForOutput(true);
   if(!$("sheets").children.length) generate();
   const sheets = [...$("sheets").children];
   if(!sheets.length) return;
@@ -5976,7 +6035,8 @@ function proxyFor(id){
   } else wrap.appendChild(c);
   if(real.disabled){
     const n = document.createElement("span"); n.className = "ppn";
-    n.textContent = "Locked — a signature is sealed on this, or it isn't this signer's turn yet.";
+    n.textContent = letterSealed() ? "\u{1F512} Locked — the letter is signed."
+      : "Locked — a signature is sealed on this, or it isn't this signer's turn yet.";
     wrap.appendChild(n);
   }
   return wrap;
@@ -5997,10 +6057,15 @@ function openPop(anchor){
     el.addEventListener("input", PAGE.msgInput || (PAGE.msgInput = () => afterEdit()));
   } else if(/^(po_items|in_roving|in_station|sv_visits|dc_items|table:\d+)$/.test(ids[0] || "")){
     const n = document.createElement("p"); n.className = "ppn";
-    n.textContent = "\u{1F512} This table is locked — the letter is signed and sealed. Clear the letter to change it.";
+    n.textContent = "\u{1F512} This table is locked — the letter is signed and sealed.";
     body.appendChild(n);
   } else {
     ids.forEach(id => { const w = proxyFor(id); if(w) body.appendChild(w); });
+  }
+  // On a signed letter, the way back in sits right where the lock is met.
+  if(letterSealed() && body.querySelector(".ppn")){
+    const eb = document.createElement("button"); eb.type = "button"; eb.className = "ppedit";
+    eb.textContent = "Edit letter"; body.appendChild(eb);
   }
   const sig = anchor.dataset.sig;
   const foot = document.createElement("div"); foot.className = "ppfoot";
@@ -6239,6 +6304,7 @@ function syncBar(){
   sel.closest("label").style.display = show ? "" : "none";
   if(sel.dataset.src !== real.id){ sel.innerHTML = real.innerHTML; sel.dataset.src = real.id; }
   sel.value = real.value; sel.disabled = real.disabled;
+  $("pedit").style.display = letterSealed() ? "" : "none";
 }
 function pageMode(){
   const on = SPLIT.matches;
@@ -6254,6 +6320,7 @@ function pageMode(){
   bar.innerHTML = `<div class="pbh"><span class="pbe"><span class="pbk"></span><span class="pbc"></span></span><span class="pbt"></span></div>
     <span class="pbsp"></span>
     <label class="pbpaper">Paper <select id="ppaper" aria-label="Paper size"></select></label>
+    <button type="button" id="pedit" title="Take the signature off and change the letter" style="display:none">\u{1F512} Edit letter</button>
     <button type="button" id="pfields">All fields</button>
     <div id="pact"></div>`;
   document.body.appendChild(bar);
