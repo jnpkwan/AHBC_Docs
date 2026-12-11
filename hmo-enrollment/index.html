@@ -203,6 +203,22 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .again{color:var(--blue);font-weight:600;text-decoration:none}
 #idFields[hidden],#enrollFields[hidden],#submitArea[hidden],#middleField[hidden]{display:none}
 </style>
+<style>
+.q-sm{display:block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--blue);margin:0 0 8px}
+#find .q{margin-bottom:16px}
+.who{background:var(--sky,#EAF0FA);border-radius:12px;padding:20px 24px;margin-bottom:24px}
+.who .eyebrow{color:var(--green700);margin:0 0 6px}
+.who-name{font-family:var(--display);font-weight:800;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:var(--blue);margin:0 0 4px}
+.who-role{margin:0 0 8px;font-size:16px}
+.who-role strong{font-weight:600}
+.who-note{margin:0;font-size:14px}
+#prevNote{margin:0 0 24px}
+.closed{background:#FFF6D9;border-radius:12px;padding:20px 24px}
+.closed .eyebrow{color:#8A5A00;margin:0 0 6px}
+.closed p:last-child{margin:0}
+form[hidden],.closed[hidden]{display:none}
+#compare td:first-child{white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -226,73 +242,9 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 
       <div id="formView">
         <section class="sec">
-          <p class="eyebrow">What's an HMO?</p>
-          <h2 class="h3">Health coverage na paunti-unti ang bayad</h2>
-          <p>Normally, kapag nagkasakit ka, ikaw ang magbabayad ng doctor, lab tests at hospital bill, minsan malaking halaga in one go. With an HMO, you pay a small, fixed amount every month instead. In exchange, Maxicare pays for your care sa mga partner clinics at hospitals nila, up to a set amount every year.</p>
-          <p>Hindi ka na maglalabas ng malaking pera kapag kailangan mo ng doctor. Usually kasama dito ang check-ups, lab tests, emergencies at hospital stays. Ang exact coverage ay nasa schedule of benefits ng Maxicare.</p>
-        </section>
-
-        <section class="sec">
-          <p class="eyebrow">How you use it</p>
-          <ol class="steps">
-            <li><strong>Pumunta sa Maxicare partner clinic o hospital.</strong> These are the places na tumatanggap ng Maxicare card.</li>
-            <li><strong>Ipakita ang Maxicare card mo.</strong> Every member gets one.</li>
-            <li><strong>Maxicare pays the bill directly.</strong> Wala kang babayaran sa counter, as long as covered ang treatment at hindi pa ubos ang yearly limit mo.</li>
-          </ol>
-        </section>
-
-        <div class="callout">
-          <p class="eyebrow">Who is Maxicare?</p>
-          <p>Maxicare is one of the oldest and biggest HMOs sa Pilipinas. Sinimulan ito ng isang grupo ng doctors noong 1987, at regulated ito ng Insurance Commission.</p>
-          <p class="plan-line">Ang plan natin: <strong>Maxicare Business Essential, Mindanao Access</strong></p>
-        </div>
-
-        <section class="sec">
-          <p class="eyebrow">Maxicare + PhilHealth</p>
-          <h2 class="h3">Mas tumatagal ang coverage mo with PhilHealth</h2>
-          <p>Kapag na-admit ka, <strong>PhilHealth ang unang ibabawas sa hospital bill</strong>. Maxicare ang sasagot sa natitira, up to your yearly limit. Mas kaunti ang nagagamit sa limit mo, kaya mas marami pang natitira para sa susunod na kailangan mo within the year.</p>
-          <div class="example">
-            <p class="ex-label">Example lang</p>
-            <p>₱60,000 ang hospital bill. Kung ₱10,000 ang sagot ng PhilHealth → <strong>₱50,000 lang ang ibabawas sa yearly limit mo</strong>, hindi ₱60,000.</p>
-          </div>
-          <p>Siguraduhing active ang PhilHealth mo at dalhin ang PhilHealth ID mo kapag na-admit. Kung hindi active ang PhilHealth mo, baka ikaw ang magbayad ng PhilHealth portion.</p>
-        </section>
-
-        <section class="sec">
-          <p class="eyebrow">Key terms</p>
-          <h2 class="h3">Ano ang ibig sabihin ng mga ito</h2>
-          <dl class="terms">
-            <dt>Premium</dt>
-            <dd>The full price of a plan for one year. Ang company ang sasagot ng <span data-cap></span> nito; ikaw ang sa matitira.</dd>
-
-            <dt>Yearly limit <span class="aka">(Annual Benefit Limit)</span></dt>
-            <dd>
-              <p>Ang pinakamalaking halaga na babayaran ng Maxicare para sa'yo in one year. Higher plan, higher limit.</p>
-              <div class="example">
-                <p class="ex-label">Example: Bronze, <span data-bronze-limit></span> limit</p>
-                <p>₱50,000 ang hospital bill mo → <strong>Maxicare pays all ₱50,000.</strong> May natitira ka pang ₱30,000 for the rest of the year.</p>
-                <p>₱100,000 ang hospital bill mo → <strong>Maxicare pays ₱80,000</strong>, at ikaw ang magbabayad ng ₱20,000 na sobra sa limit.</p>
-              </div>
-              <p>Total ito for the whole year, hindi per illness. Lahat ng gamit mo within the year ay ibabawas dito. Babalik sa full amount ang limit every year.</p>
-            </dd>
-
-            <dt>Room</dt>
-            <dd>
-              <p>Kung kailangan mong mag-stay sa hospital (ma-admit), ito ang klase ng kwarto na sagot ng plan mo:</p>
-              <ul class="rooms">
-                <li><strong>Ward</strong> <span class="tier">Bronze</span><br>Malaking shared room, kasama ang maraming ibang patients.</li>
-                <li><strong>Semi-private</strong> <span class="tier">Silver</span><br>Shared room, kasama ang ilang ibang patients.</li>
-                <li><strong>Regular private</strong> <span class="tier">Gold</span><br>Sarili mong kwarto.</li>
-              </ul>
-              <p>Sagot ng plan mo ang room hanggang sa room type ng plan mo lang. Kapag mas mahal na room ang kinuha mo, ikaw ang magbabayad ng difference.</p>
-            </dd>
-          </dl>
-        </section>
-
-        <section class="sec">
-          <p class="eyebrow">How much you pay</p>
-          <h2 class="h3">The computation</h2>
-          <p>Ang company ang sasagot ng <span data-cap></span> a year para sa bawat isa. Ikaw ang sa natitira, hinati sa 12 months, tapos hinati ulit sa 2 paydays a month. Ito ang ibabawas sa bawat sweldo mo.</p>
+          <p class="eyebrow">Company subsidy</p>
+          <h2 class="h3">Sagot ng company ang <span data-cap></span> kada tao</h2>
+          <p>Every year, ang company ang magbabayad ng <span data-cap></span> ng premium mo. Ikaw ang sa natitira, ibabawas sa sweldo mo twice a month.</p>
           <div class="table-wrap">
             <table class="calc" id="calc">
               <thead><tr><th></th></tr></thead>
@@ -304,7 +256,7 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
         <section class="sec">
           <p class="eyebrow">Plans by role</p>
           <h2 class="h3">Aling plan ang pwede sa'yo</h2>
-          <p>Rule ito ng Maxicare: hindi pwedeng mas mababang plan ang kunin ng mas mataas na role. Pwede kang pumili ng plan na pang-role mo o mas mataas pa.</p>
+          <p>Rule ito ng Maxicare: hindi pwedeng mas mababang plan ang kunin ng mas mataas na role. Pwede kang pumili ng plan na pang-role mo o mas mataas pa. Ang role mo ay galing sa records ng HR.</p>
           <div class="table-wrap">
             <table class="calc roles" id="roles">
               <thead><tr><th>Role</th><th>Pwedeng plan</th></tr></thead>
@@ -323,16 +275,48 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
               <tbody></tbody>
             </table>
           </div>
-          <p class="caption">Silver plan, both ₱100,000 yearly limit at semi-private room. "Mag-isa" prices are estimates from a Maxicare agent's 2026 MyMaxicare rate sheet, including 12% VAT. Actual quotes depend on age and can differ.</p>
+          <p class="caption">Silver plan, pareho ang ₱100,000 yearly limit at semi-private room. "Mag-isa" prices are estimates from a Maxicare agent's 2026 MyMaxicare rate sheet, including 12% VAT. Actual quotes depend on age and can differ.</p>
+        </section>
+
+        <section class="legal" id="legal">
+          <p class="eyebrow">Important</p>
+          <h2 class="h3">This benefit can change</h2>
+          <p>Acacia Home Builders Corporation offers this HMO plan as a voluntary benefit for the current plan year. This is the first time the company is offering an HMO.</p>
+          <p>The company may change, suspend or discontinue the HMO offering at renewal, or at any other time permitted by law. This includes the plans offered, the company's contribution and the employee's share of the premium. Enrolling this year does not create a right to the same benefit, or to any HMO benefit, in future years. Employees will be notified in writing before any change takes effect.</p>
         </section>
 
         <div class="form-head">
           <p class="eyebrow">Enrollment form</p>
           <h2 class="h3">Ang sagot mo</h2>
-          <p>Sagutin by <span data-deadline></span>. Mga 3 minuto lang ito.</p>
+          <p>Sagutin by <span data-deadline></span>. Mga 2 minuto lang ito. Kailangan mo ang Employee ID at birthdate mo.</p>
         </div>
 
-        <form id="hmo" novalidate>
+        <form id="find" novalidate>
+          <p class="q">Hanapin ang record mo</p>
+          <div class="grid2">
+            <div class="field">
+              <label class="q-sm" for="empId">Employee ID</label>
+              <input type="text" id="empId" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            </div>
+            <div class="field">
+              <label class="q-sm" for="birth">Birthdate</label>
+              <input type="date" id="birth" max="2010-12-31">
+            </div>
+          </div>
+          <p class="err" id="findErr" role="alert"></p>
+          <button class="btn" type="submit" id="findBtn">Continue</button>
+          <p class="fine">Ginagamit lang ang ID at birthdate mo para hanapin ang record mo sa HR. Hindi ito naka-save sa page.</p>
+        </form>
+
+        <form id="hmo" novalidate hidden>
+          <div class="who">
+            <p class="eyebrow">Ikaw ba ito?</p>
+            <p class="who-name" id="whoName"></p>
+            <p class="who-role">Role: <strong id="whoRole"></strong></p>
+            <p class="who-note">Mali ang name o role? Kausapin ang HR bago mag-submit. <a href="#" id="notMe" class="again">Hindi ako ito →</a></p>
+          </div>
+          <p class="notice" id="prevNote" hidden></p>
+
           <fieldset class="field">
             <legend class="q">Mag-e-enroll ka ba?</legend>
             <div class="opts">
@@ -341,85 +325,26 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             </div>
           </fieldset>
 
-          <div id="idFields" hidden>
-            <div class="field">
-              <label class="q" for="empId">Employee ID</label>
-              <input type="text" id="empId" autocomplete="off" placeholder="e.g. AHBC-0123" inputmode="text">
-              <p class="hint">Same ID lang every time. Kapag nag-submit ka ulit, ang latest answer mo ang susundin.</p>
-            </div>
-            <div class="grid2">
-              <div class="field">
-                <label class="q" for="lastName">Last name</label>
-                <input type="text" id="lastName" autocomplete="family-name">
-              </div>
-              <div class="field">
-                <label class="q" for="firstName">First name</label>
-                <input type="text" id="firstName" autocomplete="given-name">
-              </div>
-            </div>
-            <div class="field" id="middleField">
-              <label class="q" for="middleName">Middle name <span class="opt-note">(kung meron)</span></label>
-              <input type="text" id="middleName" autocomplete="additional-name">
-            </div>
-          </div>
-
           <div id="enrollFields" hidden>
             <fieldset class="field">
-              <legend class="q">Role level mo</legend>
-              <div class="opts" id="roleOpts"></div>
-            </fieldset>
-
-            <fieldset class="field" id="planField" hidden>
               <legend class="q">Which plan?</legend>
               <p class="hint plan-rule" id="planRule"></p>
               <div class="opts" id="planOpts"></div>
             </fieldset>
 
             <div class="field">
-              <label class="q" for="birth">Birthdate</label>
-              <input type="date" id="birth" max="2010-12-31">
-              <p class="notice" id="ageNote" hidden></p>
+              <label class="q" for="civil">Civil status</label>
+              <select id="civil">
+                <option value="">Pumili</option>
+                <option>Single</option><option>Married</option><option>Single Parent</option><option>Annulled</option><option>Separated</option><option>Widowed</option>
+              </select>
             </div>
 
-            <div class="grid2">
-              <fieldset class="field">
-                <legend class="q">Sex</legend>
-                <div class="opts">
-                  <label class="opt"><input type="radio" name="sex" value="Male"><span class="dot"></span><span class="opt-label">Male</span></label>
-                  <label class="opt"><input type="radio" name="sex" value="Female"><span class="dot"></span><span class="opt-label">Female</span></label>
-                </div>
-              </fieldset>
-              <div class="field">
-                <label class="q" for="civil">Civil status</label>
-                <select id="civil">
-                  <option value="">Pumili</option>
-                  <option>Single</option><option>Married</option><option>Widowed</option><option>Separated</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="grid2">
-              <div class="field">
-                <label class="q" for="mobile">Mobile number</label>
-                <input type="tel" id="mobile" autocomplete="tel" placeholder="09XX XXX XXXX" inputmode="tel">
-              </div>
-              <div class="field">
-                <label class="q" for="email">Email <span class="opt-note">(kung meron)</span></label>
-                <input type="email" id="email" autocomplete="email" inputmode="email">
-              </div>
-            </div>
-
-            <section class="legal" id="legal">
-              <p class="eyebrow">Important</p>
-              <h2 class="h3">This benefit can change</h2>
-              <p>Acacia Home Builders Corporation offers this HMO plan as a voluntary benefit for the current plan year. This is the first time the company is offering an HMO.</p>
-              <p>The company may change, suspend or discontinue the HMO offering at renewal, or at any other time permitted by law. This includes the plans offered, the company's contribution and the employee's share of the premium. Enrolling this year does not create a right to the same benefit, or to any HMO benefit, in future years. Employees will be notified in writing before any change takes effect.</p>
-            </section>
 
             <fieldset class="field agree-set">
               <legend class="q">Agreements</legend>
               <label class="agree"><input type="checkbox" id="agPayroll"><span class="box"></span><span>I authorize Acacia Home Builders Corporation to deduct <strong id="dedAmt">my share of the premium</strong> from each salary, twice a month, for as long as I am enrolled in the company HMO.</span></label>
-              <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation collecting the personal information on this form and sharing it with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
+              <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation sharing my personal information on file with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
               <label class="agree"><input type="checkbox" id="agPolicy"><span class="box"></span><span>I have read <strong>This benefit can change</strong> above and understand it.</span></label>
             </fieldset>
           </div>
@@ -430,13 +355,18 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
             <p class="fine">HR will review every enrollment before it goes to Maxicare. Kapag may mali, i-co-contact ka namin.</p>
           </div>
         </form>
+
+        <div class="closed" id="closedNote" hidden>
+          <p class="eyebrow">Sarado na</p>
+          <p>Tapos na ang enrollment period. Kausapin ang HR kung may tanong ka.</p>
+        </div>
       </div>
 
       <div class="done" id="doneView" aria-live="polite">
         <span class="pill">Received</span>
         <h2 id="doneTitle">Salamat.</h2>
         <p id="doneMsg"></p>
-        <p>May babaguhin? Submit ulit with the same Employee ID before <span data-deadline></span>. Ang latest answer mo ang susundin.</p>
+        <p>May babaguhin? Bumalik dito before <span data-deadline></span> at mag-submit ulit. Ang latest answer mo ang susundin.</p>
         <p><a href="#" id="again" class="again">Mag-submit ulit →</a></p>
       </div>
 
@@ -471,14 +401,8 @@ const COMPARE = [           // MyMaxicare Silver, individual, per year (agent's 
   { age: "56–60", annual: 55571 }
 ];
 
-/* ---- Google Form wiring (don't edit) ---- */
-const FORM = {
-  action: "https://docs.google.com/forms/d/e/1FAIpQLSe7iBjXX1xipwEsYUK1SOdy3XERBcDDMDZVuHzGL0c8FnQtwQ/formResponse",
-  empId: "entry.328479422", last: "entry.2020948059", first: "entry.1193522054", middle: "entry.1442173849",
-  decision: "entry.220342620", role: "entry.1226144478", plan: "entry.584126067", birth: "entry.696330974",
-  sex: "entry.1555898601", civil: "entry.775001084", mobile: "entry.1420716433", email: "entry.808663243",
-  payroll: "entry.2063571797", privacy: "entry.2032943146", policy: "entry.674064498"
-};
+/* ---- Backend (Google Apps Script web app) ---- */
+const API = "https://script.google.com/macros/s/AKfycbyRsaKRo4-SscLoWQxzoj2WiYF4Tnok7EUZgz-JONIU_74JCNXIfJUm3X6CM0dlK6Hv/exec";
 
 const $ = id => document.getElementById(id);
 const peso = (n, d = 0) => "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -487,7 +411,7 @@ const rank = name => ["Bronze", "Silver", "Gold"].indexOf(name);
 const yourYear = p => Math.max(0, p.annual - Math.min(p.annual, COMPANY_CAP));
 const perMonth = p => yourYear(p) / 12;
 const perPayday = p => perMonth(p) / PAYDAYS_PER_MONTH;
-const allowed = role => { const r = ROLES.find(x => x.name === role); return r ? PLANS.filter(p => rank(p.name) >= rank(r.min)) : []; };
+const allowedFor = role => { const r = ROLES.find(x => x.name === role); return r ? PLANS.filter(p => rank(p.name) >= rank(r.min)) : []; };
 
 document.querySelectorAll("[data-deadline]").forEach(e => e.textContent = DEADLINE);
 document.querySelectorAll("[data-cap]").forEach(e => e.textContent = peso(COMPANY_CAP));
@@ -499,36 +423,82 @@ document.querySelectorAll("[data-bronze-limit]").forEach(e => e.textContent = pe
   t.querySelector("thead tr").innerHTML = "<th>In ₱</th>" + PLANS.map(p => `<th>${p.name}</th>`).join("");
   const row = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td>${PLANS.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
   t.querySelector("tbody").innerHTML =
-    row("Room", p => p.room.replace(" room", ""), "wrap") +
-    row("Yearly limit", p => num(p.limit)) +
     row("Premium per year", p => num(p.annual)) +
     row('Company pays <span class="op">(−)</span>', p => "−" + num(Math.min(p.annual, COMPANY_CAP))) +
     row("You pay per year", p => num(yourYear(p))) +
     row('You pay per month <span class="op">(÷ 12)</span>', p => num(perMonth(p), 2)) +
     row('You pay per payday <span class="op">(÷ 2)</span>', p => num(perPayday(p), 2), "total");
 })();
-
-/* roles table */
 $("roles").querySelector("tbody").innerHTML = ROLES.map(r =>
-  `<tr><td>${r.name}</td><td class="left">${allowed(r.name).map(p => p.name).join(", ")}</td></tr>`).join("");
-
-/* comparison table */
+  `<tr><td>${r.name}</td><td class="left">${allowedFor(r.name).map(p => p.name).join(", ")}</td></tr>`).join("");
 (function () {
   const silver = PLANS.find(p => p.name === "Silver");
   $("compare").querySelector("tbody").innerHTML = COMPARE.map(c =>
     `<tr><td>${c.age}</td><td>${peso(Math.round(c.annual / 12))}</td><td class="strong">${peso(perMonth(silver), 2)}</td></tr>`).join("");
 })();
 
-/* role options */
-$("roleOpts").innerHTML = ROLES.map(r =>
-  `<label class="opt"><input type="radio" name="role" value="${r.name}"><span class="dot"></span><span class="opt-label">${r.name}</span></label>`).join("");
+/* ---- Talking to the backend ---- */
+const MESSAGES = {
+  not_found: "Hindi tugma ang Employee ID at birthdate. I-check ulit, o kausapin ang HR.",
+  locked: "Masyadong maraming maling subok. Subukan ulit after 30 minutes, o kausapin ang HR.",
+  no_role: "Kulang pa ang record mo sa HR (walang role level). Kausapin ang HR.",
+  closed: "Tapos na ang enrollment period. Kausapin ang HR.",
+  plan_not_allowed: "Hindi pwede ang plan na 'yan sa role mo. Pumili ulit.",
+  bad_civil: "Pumili ng civil status.",
+  agreements: "Kailangang i-check ang tatlong agreements para ma-enroll.",
+  server: "May problema sa system. Subukan ulit mamaya, o kausapin ang HR.",
+  bad_request: "May mali sa request. I-refresh ang page at subukan ulit.",
+  network: "Hindi ma-reach ang system. I-check ang connection mo at subukan ulit."
+};
+async function call(payload) {
+  try {
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload), redirect: "follow" });
+    if (!res.ok) return { ok: false, error: "server" };
+    return await res.json();
+  } catch (e) { return { ok: false, error: "network" }; }
+}
+function showErr(el, code, focusEl) {
+  el.textContent = MESSAGES[code] || code; el.classList.add("show");
+  (focusEl || el).scrollIntoView({ behavior: "smooth", block: "center" });
+  if (focusEl && focusEl.focus) focusEl.focus({ preventScroll: true });
+}
 
-function renderPlans(role) {
-  const list = allowed(role);
-  const prev = (document.querySelector("input[name=plan]:checked") || {}).value;
-  $("planRule").innerHTML = `<strong>${role}:</strong> pwede ka sa ${list.map(p => p.name).join(", ")}.`;
+let me = null; // { id, birth, first, last, role, allowed }
+const find = $("find"), form = $("hmo"), btn = $("submitBtn");
+const val = name => (form.querySelector(`input[name=${name}]:checked`) || {}).value;
+
+find.addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const err = $("findErr"); err.classList.remove("show");
+  const id = $("empId").value.trim().replace(/\s+/g, " ").toUpperCase();
+  const birth = $("birth").value;
+  if (!id) return showErr(err, "Pakilagay ang Employee ID mo.", $("empId"));
+  if (!birth) return showErr(err, "Pakilagay ang birthdate mo.", $("birth"));
+  const b = $("findBtn"); b.disabled = true; b.textContent = "Hinahanap…";
+  const r = await call({ action: "lookup", id, birth });
+  b.disabled = false; b.textContent = "Continue";
+  if (!r.ok) return showErr(err, r.error);
+  if (!r.open) { find.hidden = true; $("closedNote").hidden = false; return; }
+  me = { id, birth, first: r.first, last: r.last, role: r.role, allowed: r.allowed };
+  $("whoName").textContent = `${r.first} ${r.last}`;
+  $("whoRole").textContent = r.role;
+  const prev = $("prevNote");
+  if (r.latest) {
+    prev.hidden = false;
+    prev.textContent = r.latest.decision === "Enroll"
+      ? `Naka-submit ka na: Enroll, ${r.latest.plan} (${r.latest.at}). Pwede mo itong palitan sa baba.`
+      : `Naka-submit ka na: Decline (${r.latest.at}). Pwede mo itong palitan sa baba.`;
+  } else prev.hidden = true;
+  renderPlans();
+  find.hidden = true; form.hidden = false; sync();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+function renderPlans() {
+  const list = PLANS.filter(p => me.allowed.includes(p.name));
+  $("planRule").innerHTML = `<strong>${me.role}:</strong> pwede ka sa ${list.map(p => p.name).join(", ")}.`;
   $("planOpts").innerHTML = list.map(p => `
-    <label class="opt opt-plan"><input type="radio" name="plan" value="${p.name}"${p.name === prev ? " checked" : ""}><span class="dot"></span>
+    <label class="opt opt-plan"><input type="radio" name="plan" value="${p.name}"><span class="dot"></span>
       <span class="plan-body">
         <span class="plan-top"><span class="plan-name">${p.name}</span><span class="plan-price">${peso(perMonth(p), 2)} <small>/ month</small></span></span>
         <span class="plan-meta" style="display:block">Room: <strong>${p.room.replace(" room", "")}</strong><br>Yearly limit: <strong>${peso(p.limit)}</strong><br>Per payday: <strong>${peso(perPayday(p), 2)}</strong></span>
@@ -536,108 +506,54 @@ function renderPlans(role) {
     </label>`).join("");
 }
 
-function ageOn(iso, ref) {
-  const b = new Date(iso + "T00:00:00"); if (isNaN(b)) return null;
-  let a = ref.getFullYear() - b.getFullYear();
-  if (ref.getMonth() < b.getMonth() || (ref.getMonth() === b.getMonth() && ref.getDate() < b.getDate())) a--;
-  return a;
-}
-
-const form = $("hmo"), err = $("err"), btn = $("submitBtn");
-const val = name => (form.querySelector(`input[name=${name}]:checked`) || {}).value;
-
 function sync() {
   const d = val("decision");
-  $("idFields").hidden = !d;
-  $("submitArea").hidden = !d;
   $("enrollFields").hidden = d !== "Enroll";
-  $("middleField").hidden = d !== "Enroll";
+  $("submitArea").hidden = !d;
   btn.textContent = d === "Decline" ? "Submit my decision" : "Submit my enrollment";
-  const role = val("role");
-  $("planField").hidden = !role;
-  if (role && $("planOpts").dataset.role !== role) { renderPlans(role); $("planOpts").dataset.role = role; }
   const plan = PLANS.find(p => p.name === val("plan"));
   $("dedAmt").textContent = plan ? `${peso(perPayday(plan), 2)} (${plan.name}, my share of the premium)` : "my share of the premium";
-  const a = $("birth").value ? ageOn($("birth").value, new Date()) : null;
-  const note = $("ageNote");
-  if (a !== null && a >= 76) { note.hidden = false; note.textContent = "Ayon sa rate sheet ng Maxicare, hindi tumatanggap ng 76 years old pataas. HR will contact you."; }
-  else if (a !== null && a >= 66) { note.hidden = false; note.textContent = "For ages 66 to 75, mas mataas ang rate ng Maxicare (3× o 4×). HR will contact you about your cost before enrolling you."; }
-  else note.hidden = true;
 }
 form.addEventListener("change", sync);
-form.addEventListener("input", e => { if (e.target.id === "birth") sync(); });
-
-function showErr(msg, focusEl) {
-  err.textContent = msg; err.classList.add("show");
-  (focusEl || err).scrollIntoView({ behavior: "smooth", block: "center" });
-  if (focusEl && focusEl.focus) focusEl.focus({ preventScroll: true });
-}
-const clean = s => s.trim().replace(/\s+/g, " ");
 
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  err.classList.remove("show");
+  const err = $("err"); err.classList.remove("show");
   const d = val("decision");
-  if (!d) return showErr("Pumili muna: Yes o No thanks.");
-  const empId = clean($("empId").value).toUpperCase();
-  const last = clean($("lastName").value), first = clean($("firstName").value), middle = clean($("middleName").value);
-  if (!empId) return showErr("Pakilagay ang Employee ID mo.", $("empId"));
-  if (!last) return showErr("Pakilagay ang last name mo.", $("lastName"));
-  if (!first) return showErr("Pakilagay ang first name mo.", $("firstName"));
-
-  const data = new URLSearchParams();
-  data.append(FORM.empId, empId); data.append(FORM.last, last); data.append(FORM.first, first);
-  data.append(FORM.decision, d);
-  let plan = null;
-
+  if (!d) return showErr(err, "Pumili muna: Yes o No thanks.");
+  const payload = { action: "submit", id: me.id, birth: me.birth, decision: d };
   if (d === "Enroll") {
-    const role = val("role"); plan = val("plan");
-    const birth = $("birth").value, sex = val("sex"), civil = $("civil").value;
-    const mobile = clean($("mobile").value), email = clean($("email").value);
-    if (!role) return showErr("Pumili ng role level mo.");
-    if (!plan) return showErr("Pumili ng plan.");
-    if (!allowed(role).some(p => p.name === plan)) return showErr("Hindi pwede ang plan na 'yan sa role mo. Pumili ulit.");
-    if (!birth || ageOn(birth, new Date()) === null) return showErr("Pakilagay ang birthdate mo.", $("birth"));
-    if (!sex) return showErr("Pumili ng sex.");
-    if (!civil) return showErr("Pumili ng civil status.", $("civil"));
-    if (mobile.replace(/\D/g, "").length < 10) return showErr("Pakilagay ang mobile number mo.", $("mobile"));
-    if (email && !/^\S+@\S+\.\S+$/.test(email)) return showErr("Mukhang mali ang email. I-check ulit, o iwanang blank.", $("email"));
-    if (!$("agPayroll").checked || !$("agPrivacy").checked || !$("agPolicy").checked)
-      return showErr("Kailangang i-check ang tatlong agreements para ma-enroll.", $("agPayroll"));
-    if (middle) data.append(FORM.middle, middle);
-    data.append(FORM.role, role); data.append(FORM.plan, plan); data.append(FORM.birth, birth);
-    data.append(FORM.sex, sex); data.append(FORM.civil, civil); data.append(FORM.mobile, mobile);
-    if (email) data.append(FORM.email, email);
-    data.append(FORM.payroll, "I agree"); data.append(FORM.privacy, "I agree"); data.append(FORM.policy, "I agree");
+    const plan = val("plan"), civil = $("civil").value;
+    if (!plan) return showErr(err, "Pumili ng plan.");
+    if (!civil) return showErr(err, "bad_civil", $("civil"));
+    if (!$("agPayroll").checked || !$("agPrivacy").checked || !$("agPolicy").checked) return showErr(err, "agreements", $("agPayroll"));
+    Object.assign(payload, { plan, civil, payroll: true, privacy: true, policy: true });
   }
-
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
-  try {
-    await fetch(FORM.action, { method: "POST", mode: "no-cors", body: data });
-  } catch (e) {
-    btn.disabled = false; btn.textContent = label;
-    return showErr("Hindi na-send ang sagot mo. I-check ang connection mo at try ulit.");
-  }
-  $("doneTitle").textContent = "Salamat, " + first + ".";
+  const r = await call(payload);
+  btn.disabled = false; btn.textContent = label;
+  if (!r.ok) return showErr(err, r.error);
+  $("doneTitle").textContent = "Salamat, " + me.first + ".";
   if (d === "Enroll") {
-    const p = PLANS.find(x => x.name === plan);
-    $("doneMsg").textContent = `Naka-submit na ang enrollment mo sa ${plan}. ${peso(perPayday(p), 2)} ang ibabawas sa bawat sweldo mo once active na ang coverage. HR will review it before sending it to Maxicare.`;
+    const p = PLANS.find(x => x.name === r.plan);
+    $("doneMsg").textContent = `Naka-submit na ang enrollment mo sa ${r.plan}. ${peso(perPayday(p), 2)} ang ibabawas sa bawat sweldo mo once active na ang coverage. HR will review it before sending it to Maxicare.`;
   } else {
-    $("doneMsg").textContent = "Noted na hindi ka mag-e-enroll. Kung magbago ang isip mo before the deadline, submit ulit.";
+    $("doneMsg").textContent = "Noted na hindi ka mag-e-enroll. Kung magbago ang isip mo before the deadline, bumalik dito at mag-submit ulit.";
   }
   $("formView").style.display = "none";
   $("doneView").classList.add("show");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-$("again").addEventListener("click", (e) => {
-  e.preventDefault();
-  form.reset(); $("planOpts").dataset.role = ""; sync();
-  btn.disabled = false;
-  $("doneView").classList.remove("show");
-  $("formView").style.display = "";
-});
-sync();
+function startOver(e) {
+  if (e) e.preventDefault();
+  me = null; form.reset(); find.reset();
+  form.hidden = true; find.hidden = false;
+  $("doneView").classList.remove("show"); $("formView").style.display = "";
+  find.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+$("notMe").addEventListener("click", startOver);
+$("again").addEventListener("click", startOver);
 </script>
 </body>
 </html>
