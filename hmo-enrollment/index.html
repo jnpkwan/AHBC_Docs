@@ -221,6 +221,9 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .closed p:last-child{margin:0}
 form[hidden],.closed[hidden]{display:none}
 #compare td:first-child{white-space:nowrap}
+.owe{margin:0 0 20px;padding:16px 18px;border:3px solid var(--carbon);border-radius:12px;background:var(--white)}
+.owe p{margin:0;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.35;color:var(--carbon)}
+.owe p+p{margin-top:8px}
 .facts{margin:12px 0 12px;display:grid;gap:0;border-top:1px solid var(--blue100)}
 .facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--blue100)}
 .facts dt{font-size:14px;color:var(--carbon)}
@@ -369,6 +372,10 @@ form[hidden],.closed[hidden]{display:none}
 
             <fieldset class="field agree-set">
               <legend class="q">Agreements</legend>
+              <div class="owe">
+                <p>If you leave Acacia for any reason before <span data-coverage-end></span>, you must pay the remaining balance of your plan for the year.</p>
+                <p>Acacia may deduct it from your final paycheck.</p>
+              </div>
               <label class="agree"><input type="checkbox" id="agPayroll"><span class="box"></span><span>I authorize Acacia Home Builders Corporation to deduct <strong id="dedAmt">my share of the premium</strong> from each salary, twice a month, for as long as I am enrolled in the company HMO. If my employment ends before the plan year ends, I authorize the company to deduct the remaining balance of my share for the plan year from my final pay.</span></label>
               <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation sharing my personal information on file with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
               <label class="agree"><input type="checkbox" id="agPolicy"><span class="box"></span><span>I have read <strong>This benefit can change</strong> and understand it.</span></label>
@@ -411,11 +418,11 @@ const COVERAGE = "January 1 to December 31, 2027";
 const DEADLINE = "Wednesday, December 23";
 const COMPANY_CAP = 3000;   // company pays up to this per person per year
 const PAYDAYS_PER_MONTH = 2;
-const PLANS = [             // semi-annual premium per principal (Maxicare rate sheet, valid Apr 1, 2026); paid twice a year
-  { name: "Gold",   room: "Regular private room", limit: 160000, semi: 5608 },
-  { name: "Silver", room: "Semi-private room",    limit: 100000, semi: 4515 },
-  { name: "Bronze", room: "Ward",                 limit: 80000,  semi: 2878 }
-].map(p => Object.assign(p, { annual: p.semi * 2 }));
+const PLANS = [             // annual premium per principal, paid yearly by the company (Maxicare rate sheet, valid Apr 1, 2026)
+  { name: "Gold",   room: "Regular private room", limit: 160000, annual: 10386 },
+  { name: "Silver", room: "Semi-private room",    limit: 100000, annual: 8361 },
+  { name: "Bronze", room: "Ward",                 limit: 80000,  annual: 5329 }
+];
 const ROLES = [             // lowest plan each role may take (Maxicare rule)
   { name: "Associate",    min: "Bronze" },
   { name: "Lead/Manager", min: "Silver" },
@@ -442,6 +449,7 @@ const allowedFor = role => { const r = ROLES.find(x => x.name === role); return 
 
 document.querySelectorAll("[data-year]").forEach(e => e.textContent = BENEFIT_YEAR);
 document.querySelectorAll("[data-coverage]").forEach(e => e.textContent = COVERAGE);
+document.querySelectorAll("[data-coverage-end]").forEach(e => e.textContent = COVERAGE.split(" to ").pop());
 document.querySelectorAll("[data-deadline]").forEach(e => e.textContent = DEADLINE);
 document.querySelectorAll("[data-cap]").forEach(e => e.textContent = peso(COMPANY_CAP));
 document.querySelectorAll("[data-bronze-limit]").forEach(e => e.textContent = peso(PLANS.find(p => p.name === "Bronze").limit));
@@ -452,8 +460,7 @@ document.querySelectorAll("[data-bronze-limit]").forEach(e => e.textContent = pe
   t.querySelector("thead tr").innerHTML = "<th>In ₱</th>" + PLANS.map(p => `<th>${p.name}</th>`).join("");
   const row = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td>${PLANS.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
   t.querySelector("tbody").innerHTML =
-    row("Premium every 6 months", p => num(p.semi)) +
-    row('Premium per year <span class="op">(× 2)</span>', p => num(p.annual)) +
+    row("Premium per year", p => num(p.annual)) +
     row('Company pays <span class="op">(−)</span>', p => "−" + num(Math.min(p.annual, COMPANY_CAP))) +
     row("You pay per year", p => num(yourYear(p))) +
     row('You pay per month <span class="op">(÷ 12)</span>', p => num(perMonth(p), 2)) +
