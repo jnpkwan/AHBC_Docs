@@ -218,6 +218,7 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .closed p:last-child{margin:0}
 form[hidden],.closed[hidden]{display:none}
 #compare td:first-child{white-space:nowrap}
+.table-wrap + .caption{margin-top:16px}
 </style>
 </head>
 <body>
@@ -231,7 +232,7 @@ form[hidden],.closed[hidden]{display:none}
     <div class="hero-copy rise">
       <p class="eyebrow">Employee benefits</p>
       <h1>HMO enrollment</h1>
-      <p class="lede">Tuloy na ang company HMO through <strong class="plan-tag">Maxicare Business Essential, Mindanao Access</strong>. Optional ito. Mag-enroll o mag-decline by <span data-deadline></span>.</p>
+      <p class="lede"><strong class="plan-tag">Maxicare Business Essential, Mindanao Access</strong>. Mag-enroll o mag-decline by <span data-deadline></span>.</p>
     </div>
   </div>
 </header>
@@ -242,9 +243,9 @@ form[hidden],.closed[hidden]{display:none}
 
       <div id="formView">
         <section class="sec">
-          <p class="eyebrow">Company subsidy</p>
-          <h2 class="h3">Sagot ng company ang <span data-cap></span> kada tao</h2>
-          <p>Every year, ang company ang magbabayad ng <span data-cap></span> ng premium mo. Ikaw ang sa natitira, ibabawas sa sweldo mo twice a month.</p>
+          <p class="eyebrow">Your cost</p>
+          <h2 class="h3">Sagot ng company ang <span data-cap></span> a year</h2>
+          <p>Ikaw ang sa natitira, ibabawas sa sweldo mo twice a month.</p>
           <div class="table-wrap">
             <table class="calc" id="calc">
               <thead><tr><th></th></tr></thead>
@@ -256,7 +257,7 @@ form[hidden],.closed[hidden]{display:none}
         <section class="sec">
           <p class="eyebrow">Plans by role</p>
           <h2 class="h3">Aling plan ang pwede sa'yo</h2>
-          <p>Rule ito ng Maxicare: hindi pwedeng mas mababang plan ang kunin ng mas mataas na role. Pwede kang pumili ng plan na pang-role mo o mas mataas pa. Ang role mo ay galing sa records ng HR.</p>
+          <p>Rule ng Maxicare: pwede ka sa plan ng role mo o mas mataas.</p>
           <div class="table-wrap">
             <table class="calc roles" id="roles">
               <thead><tr><th>Role</th><th>Pwedeng plan</th></tr></thead>
@@ -266,29 +267,23 @@ form[hidden],.closed[hidden]{display:none}
         </section>
 
         <section class="sec">
-          <p class="eyebrow">Compared to buying on your own</p>
+          <p class="eyebrow">Vs. buying on your own</p>
           <h2 class="h3">Mas mura through the company</h2>
-          <p>Kung ikaw mismo ang bibili ng Maxicare Silver (MyMaxicare), naka-base ang presyo sa edad mo. Through the company, pare-pareho ang presyo kahit anong edad, at may <span data-cap></span> pang sagot ang company.</p>
+          <p>Mag-isa, tumataas ang presyo habang tumatanda ka. Through Acacia, pareho ang presyo kahit anong edad.</p>
           <div class="table-wrap">
             <table class="calc" id="compare">
               <thead><tr><th>Edad</th><th>Mag-isa <span class="th-sub">/ month</span></th><th>Through Acacia <span class="th-sub">/ month</span></th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
-          <p class="caption">Silver plan, pareho ang ₱100,000 yearly limit at semi-private room. "Mag-isa" prices are estimates from a Maxicare agent's 2026 MyMaxicare rate sheet, including 12% VAT. Actual quotes depend on age and can differ.</p>
+          <p class="caption">Silver plan. "Mag-isa" prices are estimates from a Maxicare agent's 2026 rate sheet.</p>
         </section>
 
-        <section class="legal" id="legal">
-          <p class="eyebrow">Important</p>
-          <h2 class="h3">This benefit can change</h2>
-          <p>Acacia Home Builders Corporation offers this HMO plan as a voluntary benefit for the current plan year. This is the first time the company is offering an HMO.</p>
-          <p>The company may change, suspend or discontinue the HMO offering at renewal, or at any other time permitted by law. This includes the plans offered, the company's contribution and the employee's share of the premium. Enrolling this year does not create a right to the same benefit, or to any HMO benefit, in future years. Employees will be notified in writing before any change takes effect.</p>
-        </section>
 
         <div class="form-head">
-          <p class="eyebrow">Enrollment form</p>
+          <p class="eyebrow">Enroll</p>
           <h2 class="h3">Ang sagot mo</h2>
-          <p>Sagutin by <span data-deadline></span>. Mga 2 minuto lang ito. Kailangan mo ang Employee ID at birthdate mo.</p>
+          <p>Kailangan mo ang Employee ID at birthdate mo.</p>
         </div>
 
         <form id="find" novalidate>
@@ -305,7 +300,6 @@ form[hidden],.closed[hidden]{display:none}
           </div>
           <p class="err" id="findErr" role="alert"></p>
           <button class="btn" type="submit" id="findBtn">Continue</button>
-          <p class="fine">Ginagamit lang ang ID at birthdate mo para hanapin ang record mo sa HR. Hindi ito naka-save sa page.</p>
         </form>
 
         <form id="hmo" novalidate hidden>
@@ -313,7 +307,7 @@ form[hidden],.closed[hidden]{display:none}
             <p class="eyebrow">Ikaw ba ito?</p>
             <p class="who-name" id="whoName"></p>
             <p class="who-role">Role: <strong id="whoRole"></strong></p>
-            <p class="who-note">Mali ang name o role? Kausapin ang HR bago mag-submit. <a href="#" id="notMe" class="again">Hindi ako ito →</a></p>
+            <p class="who-note">Mali ang role? Kausapin ang HR. <a href="#" id="notMe" class="again">Hindi ako ito →</a></p>
           </div>
           <p class="notice" id="prevNote" hidden></p>
 
@@ -341,18 +335,24 @@ form[hidden],.closed[hidden]{display:none}
             </div>
 
 
+            <section class="legal" id="legal">
+              <p class="eyebrow">Important</p>
+              <h2 class="h3">This benefit can change</h2>
+              <p>Acacia Home Builders Corporation offers this HMO plan as a voluntary benefit for the current plan year. This is the first time the company is offering an HMO.</p>
+              <p>The company may change, suspend or discontinue the HMO offering at renewal, or at any other time permitted by law. This includes the plans offered, the company's contribution and the employee's share of the premium. Enrolling this year does not create a right to the same benefit, or to any HMO benefit, in future years. Employees will be notified in writing before any change takes effect.</p>
+            </section>
+
             <fieldset class="field agree-set">
               <legend class="q">Agreements</legend>
               <label class="agree"><input type="checkbox" id="agPayroll"><span class="box"></span><span>I authorize Acacia Home Builders Corporation to deduct <strong id="dedAmt">my share of the premium</strong> from each salary, twice a month, for as long as I am enrolled in the company HMO.</span></label>
               <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation sharing my personal information on file with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
-              <label class="agree"><input type="checkbox" id="agPolicy"><span class="box"></span><span>I have read <strong>This benefit can change</strong> above and understand it.</span></label>
+              <label class="agree"><input type="checkbox" id="agPolicy"><span class="box"></span><span>I have read <strong>This benefit can change</strong> and understand it.</span></label>
             </fieldset>
           </div>
 
           <div id="submitArea" hidden>
             <p class="err" id="err" role="alert"></p>
             <button class="btn" type="submit" id="submitBtn">Submit</button>
-            <p class="fine">HR will review every enrollment before it goes to Maxicare. Kapag may mali, i-co-contact ka namin.</p>
           </div>
         </form>
 
