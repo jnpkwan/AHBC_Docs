@@ -218,6 +218,11 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .closed p:last-child{margin:0}
 form[hidden],.closed[hidden]{display:none}
 #compare td:first-child{white-space:nowrap}
+.facts{margin:12px 0 12px;display:grid;gap:0;border-top:1px solid var(--blue100)}
+.facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--blue100)}
+.facts dt{font-size:14px;color:var(--carbon)}
+.facts dd{margin:0;font-weight:600;font-size:15px;color:var(--carbon);word-break:break-word}
+
 .table-wrap + .caption{margin-top:16px}
 </style>
 </head>
@@ -304,10 +309,10 @@ form[hidden],.closed[hidden]{display:none}
 
         <form id="hmo" novalidate hidden>
           <div class="who">
-            <p class="eyebrow">Ikaw ba ito?</p>
+            <p class="eyebrow">I-check ang details mo</p>
             <p class="who-name" id="whoName"></p>
-            <p class="who-role">Role: <strong id="whoRole"></strong></p>
-            <p class="who-note">Mali ang role? Kausapin ang HR. <a href="#" id="notMe" class="again">Hindi ako ito →</a></p>
+            <dl class="facts" id="facts"></dl>
+            <p class="who-note"><a href="#" id="notMe" class="again">Hindi ako ito →</a></p>
           </div>
           <p class="notice" id="prevNote" hidden></p>
 
@@ -334,6 +339,19 @@ form[hidden],.closed[hidden]{display:none}
               </select>
             </div>
 
+
+            <fieldset class="field">
+              <legend class="q">Tama ba lahat ng details mo sa taas?</legend>
+              <div class="opts">
+                <label class="opt"><input type="radio" name="details" value="Yes"><span class="dot"></span><span class="opt-label">Yes, tama lahat</span></label>
+                <label class="opt"><input type="radio" name="details" value="No"><span class="dot"></span><span class="opt-label">May mali</span></label>
+              </div>
+              <div id="fixField" hidden>
+                <label class="q-sm" for="fixes" style="margin-top:16px">Ano ang mali, at ano ang tama?</label>
+                <textarea id="fixes" maxlength="500" placeholder="Hal: PhilHealth No. dapat 12-345678901-2"></textarea>
+                <p class="hint">Aayusin ito ng HR bago ipadala sa Maxicare.</p>
+              </div>
+            </fieldset>
 
             <section class="legal" id="legal">
               <p class="eyebrow">Important</p>
@@ -384,11 +402,11 @@ form[hidden],.closed[hidden]{display:none}
 const DEADLINE = "Wednesday, December 23";
 const COMPANY_CAP = 3000;   // company pays up to this per person per year
 const PAYDAYS_PER_MONTH = 2;
-const PLANS = [             // annual premium per principal (Maxicare rate sheet, valid Apr 1, 2026)
-  { name: "Gold",   room: "Regular private room", limit: 160000, annual: 10386 },
-  { name: "Silver", room: "Semi-private room",    limit: 100000, annual: 8361 },
-  { name: "Bronze", room: "Ward",                 limit: 80000,  annual: 5329 }
-];
+const PLANS = [             // semi-annual premium per principal (Maxicare rate sheet, valid Apr 1, 2026); paid twice a year
+  { name: "Gold",   room: "Regular private room", limit: 160000, semi: 5608 },
+  { name: "Silver", room: "Semi-private room",    limit: 100000, semi: 4515 },
+  { name: "Bronze", room: "Ward",                 limit: 80000,  semi: 2878 }
+].map(p => Object.assign(p, { annual: p.semi * 2 }));
 const ROLES = [             // lowest plan each role may take (Maxicare rule)
   { name: "Associate",    min: "Bronze" },
   { name: "Lead/Manager", min: "Silver" },
@@ -423,7 +441,8 @@ document.querySelectorAll("[data-bronze-limit]").forEach(e => e.textContent = pe
   t.querySelector("thead tr").innerHTML = "<th>In ₱</th>" + PLANS.map(p => `<th>${p.name}</th>`).join("");
   const row = (label, f, cls) => `<tr${cls ? ` class="${cls}"` : ""}><td>${label}</td>${PLANS.map(p => `<td>${f(p)}</td>`).join("")}</tr>`;
   t.querySelector("tbody").innerHTML =
-    row("Premium per year", p => num(p.annual)) +
+    row("Premium every 6 months", p => num(p.semi)) +
+    row('Premium per year <span class="op">(× 2)</span>', p => num(p.annual)) +
     row('Company pays <span class="op">(−)</span>', p => "−" + num(Math.min(p.annual, COMPANY_CAP))) +
     row("You pay per year", p => num(yourYear(p))) +
     row('You pay per month <span class="op">(÷ 12)</span>', p => num(perMonth(p), 2)) +
@@ -447,6 +466,8 @@ const MESSAGES = {
   bad_civil: "Pumili ng civil status.",
   agreements: "Kailangang i-check ang tatlong agreements para ma-enroll.",
   server: "May problema sa system. Subukan ulit mamaya, o kausapin ang HR.",
+  details: "Sagutin kung tama ang details mo.",
+  corrections: "Isulat kung ano ang mali at ang tama.",
   bad_request: "May mali sa request. I-refresh ang page at subukan ulit.",
   network: "Hindi ma-reach ang system. I-check ang connection mo at subukan ulit."
 };
@@ -463,6 +484,7 @@ function showErr(el, code, focusEl) {
   if (focusEl && focusEl.focus) focusEl.focus({ preventScroll: true });
 }
 
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let me = null; // { id, birth, first, last, role, allowed }
 const find = $("find"), form = $("hmo"), btn = $("submitBtn");
 const val = name => (form.querySelector(`input[name=${name}]:checked`) || {}).value;
@@ -480,8 +502,12 @@ find.addEventListener("submit", async (ev) => {
   if (!r.ok) return showErr(err, r.error);
   if (!r.open) { find.hidden = true; $("closedNote").hidden = false; return; }
   me = { id, birth, first: r.first, last: r.last, role: r.role, allowed: r.allowed };
-  $("whoName").textContent = `${r.first} ${r.last}`;
-  $("whoRole").textContent = r.role;
+  const d = r.details || {};
+  $("whoName").textContent = d.name || `${r.last}, ${r.first}`;
+  const rows = [["Birthdate", d.birth], ["Gender", d.gender], ["Role", r.role], ["Position", d.position], ["Branch", d.branch],
+    ["Mobile", d.mobile], ["Email", d.email || "Wala"], ["PhilHealth No.", d.philhealth]];
+  if (d.senior) rows.push(["Senior Citizen ID", d.senior]);
+  $("facts").innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v || "Wala sa record")}</dd></div>`).join("");
   const prev = $("prevNote");
   if (r.latest) {
     prev.hidden = false;
@@ -509,6 +535,7 @@ function renderPlans() {
 function sync() {
   const d = val("decision");
   $("enrollFields").hidden = d !== "Enroll";
+  $("fixField").hidden = val("details") !== "No";
   $("submitArea").hidden = !d;
   btn.textContent = d === "Decline" ? "Submit my decision" : "Submit my enrollment";
   const plan = PLANS.find(p => p.name === val("plan"));
@@ -526,8 +553,11 @@ form.addEventListener("submit", async (ev) => {
     const plan = val("plan"), civil = $("civil").value;
     if (!plan) return showErr(err, "Pumili ng plan.");
     if (!civil) return showErr(err, "bad_civil", $("civil"));
+    const det = val("details"), fixes = $("fixes").value.trim();
+    if (!det) return showErr(err, "details");
+    if (det === "No" && !fixes) return showErr(err, "corrections", $("fixes"));
     if (!$("agPayroll").checked || !$("agPrivacy").checked || !$("agPolicy").checked) return showErr(err, "agreements", $("agPayroll"));
-    Object.assign(payload, { plan, civil, payroll: true, privacy: true, policy: true });
+    Object.assign(payload, { plan, civil, details: det, corrections: det === "No" ? fixes : "", payroll: true, privacy: true, policy: true });
   }
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
   const r = await call(payload);
@@ -536,7 +566,7 @@ form.addEventListener("submit", async (ev) => {
   $("doneTitle").textContent = "Salamat, " + me.first + ".";
   if (d === "Enroll") {
     const p = PLANS.find(x => x.name === r.plan);
-    $("doneMsg").textContent = `Naka-submit na ang enrollment mo sa ${r.plan}. ${peso(perPayday(p), 2)} ang ibabawas sa bawat sweldo mo once active na ang coverage. HR will review it before sending it to Maxicare.`;
+    $("doneMsg").textContent = `Naka-submit na ang enrollment mo sa ${r.plan}. ${peso(perPayday(p), 2)} ang ibabawas sa bawat sweldo mo once active na ang coverage. HR will review it before sending it to Maxicare.` + (r.corrections ? " Aayusin din ng HR ang details na sinabi mong mali." : "");
   } else {
     $("doneMsg").textContent = "Noted na hindi ka mag-e-enroll. Kung magbago ang isip mo before the deadline, bumalik dito at mag-submit ulit.";
   }
