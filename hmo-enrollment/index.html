@@ -186,6 +186,9 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .legal .eyebrow{color:var(--green700)}
 .legal p{margin:0 0 12px;font-size:15px}
 .legal p:last-child{margin:0}
+.leave-warn{margin:20px 0 0;padding:20px;background:var(--white);border:2px solid var(--blue);border-left-width:8px;border-radius:12px}
+.legal .leave-warn p{font-weight:700;font-size:16px;line-height:1.5;color:var(--carbon);margin:0}
+.legal .leave-warn .leave-head{font-family:var(--display);font-weight:800;font-size:20px;color:var(--blue);margin:0 0 8px}
 .agree{position:relative;display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px solid var(--silver);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:15px;background:var(--white);transition:border-color 200ms var(--ease),background 200ms var(--ease)}
 .agree input{position:absolute;opacity:0;pointer-events:none}
 .agree .box{flex:none;width:22px;height:22px;border:1.5px solid var(--grey300);border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:all 200ms var(--ease)}
@@ -358,7 +361,10 @@ form[hidden],.closed[hidden]{display:none}
               <h2 class="h3">This benefit can change</h2>
               <p>Acacia Home Builders Corporation offers this HMO plan as a voluntary benefit for the current plan year. This is the first time the company is offering an HMO.</p>
               <p>The company may change, suspend or discontinue the HMO offering at renewal, or at any other time permitted by law. This includes the plans offered, the company's contribution and the employee's share of the premium. Enrolling this year does not create a right to the same benefit, or to any HMO benefit, in future years. Employees will be notified in writing before any change takes effect.</p>
-              <p><strong>If you leave Acacia.</strong> Enrollment is for the full plan year. If your employment with Acacia Home Builders Corporation ends for any reason before the plan year ends, you are liable for the remaining balance of your share of the premium for your chosen plan, up to the end of the plan year. The company reserves the right to deduct this balance from your final pay. Any amount your final pay does not cover remains payable to the company.</p>
+              <div class="leave-warn">
+                <p class="leave-head">If you leave Acacia</p>
+                <p>Enrollment is for the full plan year. If your employment with Acacia Home Builders Corporation ends for any reason before the plan year ends, you are liable for the remaining balance of your share of the premium for your chosen plan, up to the end of the plan year. The company reserves the right to deduct this balance from your final pay. Any amount your final pay does not cover remains payable to the company.</p>
+              </div>
             </section>
 
             <fieldset class="field agree-set">
