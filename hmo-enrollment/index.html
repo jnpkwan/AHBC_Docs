@@ -334,6 +334,7 @@ form[hidden],.closed[hidden]{display:none}
             <fieldset class="field">
               <legend class="q">Which plan?</legend>
               <p class="hint plan-rule" id="planRule"></p>
+              <p class="hint"><strong>Outpatient lab &amp; tests</strong> ang laboratory, x-ray at iba pang tests na hindi ka naka-confine. May sariling limit ito, at kasama pa rin sa yearly limit. <a class="again" href="maxicare-benefits.pdf" target="_blank" rel="noopener">Buong coverage at exclusions (PDF) →</a></p>
               <div class="opts" id="planOpts"></div>
             </fieldset>
 
@@ -381,6 +382,7 @@ form[hidden],.closed[hidden]{display:none}
               <label class="agree"><input type="checkbox" id="agPayroll"><span class="box"></span><span>I authorize Acacia Home Builders Corporation to deduct <strong id="dedAmt">my share of the premium</strong> from each salary, twice a month, for as long as I am enrolled in the company HMO. If my employment ends before the plan year ends, I authorize the company to deduct the remaining balance of my share for the plan year from my final pay.</span></label>
               <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation sharing my personal information on file with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
               <label class="agree"><input type="checkbox" id="agPolicy"><span class="box"></span><span>I have read <strong>This benefit can change</strong> and understand it.</span></label>
+              <label class="agree"><input type="checkbox" id="agLock"><span class="box"></span><span>I understand that after <span data-deadline></span> my plan is locked for <span data-year></span>. I cannot switch plans or drop out before <span data-coverage-end></span>.</span></label>
             </fieldset>
           </div>
 
@@ -420,10 +422,10 @@ const COVERAGE = "January 1 to December 31, 2027";
 const DEADLINE = "Wednesday, December 23";
 const COMPANY_CAP = 3000;   // company pays up to this per person per year
 const PAYDAYS_PER_MONTH = 2;
-const PLANS = [             // annual premium per principal, paid yearly by the company (Maxicare rate sheet, valid Apr 1, 2026)
-  { name: "Gold",   room: "Regular private room", limit: 160000, annual: 10386 },
-  { name: "Silver", room: "Semi-private room",    limit: 100000, annual: 8361 },
-  { name: "Bronze", room: "Ward",                 limit: 80000,  annual: 5329 }
+const PLANS = [             // annual premium and OP inner limit per principal (Maxicare rate sheet, valid Apr 1, 2026)
+  { name: "Gold",   room: "Regular private room", limit: 160000, op: 80000, annual: 10386 },
+  { name: "Silver", room: "Semi-private room",    limit: 100000, op: 50000, annual: 8361 },
+  { name: "Bronze", room: "Ward",                 limit: 80000,  op: 40000, annual: 5329 }
 ];
 const ROLES = [             // lowest plan each role may take (Maxicare rule)
   { name: "Associate",    min: "Bronze" },
@@ -484,7 +486,7 @@ const MESSAGES = {
   closed: "Tapos na ang enrollment period. Kausapin ang HR.",
   plan_not_allowed: "Hindi pwede ang plan na 'yan sa role mo. Pumili ulit.",
   bad_civil: "Pumili ng civil status.",
-  agreements: "Kailangang i-check ang tatlong agreements para ma-enroll.",
+  agreements: "Kailangang i-check ang apat na agreements para ma-enroll.",
   server: "May problema sa system. Subukan ulit mamaya, o kausapin ang HR.",
   details: "Sagutin kung tama ang details mo.",
   corrections: "Isulat kung ano ang mali at ang tama.",
@@ -547,7 +549,7 @@ function renderPlans() {
     <label class="opt opt-plan"><input type="radio" name="plan" value="${p.name}"><span class="dot"></span>
       <span class="plan-body">
         <span class="plan-top"><span class="plan-name">${p.name}</span><span class="plan-price">${peso(perMonth(p), 2)} <small>/ month</small></span></span>
-        <span class="plan-meta" style="display:block">Room: <strong>${p.room.replace(" room", "")}</strong><br>Yearly limit: <strong>${peso(p.limit)}</strong><br>Per payday: <strong>${peso(perPayday(p), 2)}</strong></span>
+        <span class="plan-meta" style="display:block">Room: <strong>${p.room.replace(" room", "")}</strong><br>Yearly limit: <strong>${peso(p.limit)}</strong><br>Outpatient lab &amp; tests: <strong>${peso(p.op)}</strong><br>Per payday: <strong>${peso(perPayday(p), 2)}</strong></span>
       </span>
     </label>`).join("");
 }
@@ -576,8 +578,8 @@ form.addEventListener("submit", async (ev) => {
     const det = val("details"), fixes = $("fixes").value.trim();
     if (!det) return showErr(err, "details");
     if (det === "No" && !fixes) return showErr(err, "corrections", $("fixes"));
-    if (!$("agPayroll").checked || !$("agPrivacy").checked || !$("agPolicy").checked) return showErr(err, "agreements", $("agPayroll"));
-    Object.assign(payload, { plan, civil, details: det, corrections: det === "No" ? fixes : "", payroll: true, privacy: true, policy: true });
+    if (!$("agPayroll").checked || !$("agPrivacy").checked || !$("agPolicy").checked || !$("agLock").checked) return showErr(err, "agreements", $("agPayroll"));
+    Object.assign(payload, { plan, civil, details: det, corrections: det === "No" ? fixes : "", payroll: true, privacy: true, policy: true, lock: true });
   }
   btn.disabled = true; const label = btn.textContent; btn.textContent = "Sending…";
   const r = await call(payload);
