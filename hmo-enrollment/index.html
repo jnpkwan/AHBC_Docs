@@ -186,9 +186,7 @@ input[type=date]:focus,input[type=tel]:focus,input[type=email]:focus,select:focu
 .legal .eyebrow{color:var(--green700)}
 .legal p{margin:0 0 12px;font-size:15px}
 .legal p:last-child{margin:0}
-.leave-warn{margin:20px 0 0;padding:20px;background:var(--white);border:2px solid var(--blue);border-left-width:8px;border-radius:12px}
-.legal .leave-warn p{font-weight:700;font-size:16px;line-height:1.5;color:var(--carbon);margin:0}
-.legal .leave-warn .leave-head{font-family:var(--display);font-weight:800;font-size:20px;color:var(--blue);margin:0 0 8px}
+.leave-warn{margin:0}
 .agree{position:relative;display:flex;gap:12px;align-items:flex-start;padding:16px;border:1.5px solid var(--silver);border-radius:12px;margin-bottom:8px;cursor:pointer;font-size:15px;background:var(--white);transition:border-color 200ms var(--ease),background 200ms var(--ease)}
 .agree input{position:absolute;opacity:0;pointer-events:none}
 .agree .box{flex:none;width:22px;height:22px;border:1.5px solid var(--grey300);border-radius:6px;margin-top:1px;display:grid;place-items:center;transition:all 200ms var(--ease)}
@@ -224,6 +222,8 @@ form[hidden],.closed[hidden]{display:none}
 .owe{margin:0 0 20px;padding:16px 18px;border:3px solid var(--carbon);border-radius:12px;background:var(--white)}
 .owe p{margin:0;font-family:var(--display);font-weight:800;font-size:18px;line-height:1.35;color:var(--carbon)}
 .owe p+p{margin-top:8px}
+.owe p.owe-note{font-family:var(--body);font-weight:400;font-size:15px;line-height:1.5;margin-top:12px;padding-top:12px;border-top:1px solid var(--grey300)}
+.legal .leave-head{font-weight:700;margin:16px 0 4px}
 .facts{margin:12px 0 12px;display:grid;gap:0;border-top:1px solid var(--blue100)}
 .facts div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--blue100)}
 .facts dt{font-size:14px;color:var(--carbon)}
@@ -377,7 +377,7 @@ form[hidden],.closed[hidden]{display:none}
                 <p>After <span data-deadline></span>, your plan is locked for <span data-year></span>. You can't switch plans or drop out before <span data-coverage-end></span>.</p>
                 <p>If you leave Acacia for any reason before <span data-coverage-end></span>, you must pay the remaining balance of your share for the year.</p>
                 <p>Acacia may deduct it from your final paycheck.</p>
-                <p>Acacia still covers its <span data-cap></span> contribution to your HMO in full, even if you leave. You will never be charged for it.</p>
+                <p class="owe-note">Acacia still covers its <span data-cap></span> contribution to your HMO in full, even if you leave. You will never be charged for it.</p>
               </div>
               <label class="agree"><input type="checkbox" id="agPayroll"><span class="box"></span><span>I authorize Acacia Home Builders Corporation to deduct <strong id="dedAmt">my share of the premium</strong> from each salary, twice a month, for as long as I am enrolled in the company HMO. If my employment ends before the plan year ends, I authorize the company to deduct the remaining balance of my share for the plan year from my final pay.</span></label>
               <label class="agree"><input type="checkbox" id="agPrivacy"><span class="box"></span><span>I consent to Acacia Home Builders Corporation sharing my personal information on file with Maxicare to enroll me and manage my HMO coverage, in line with the Data Privacy Act of 2012.</span></label>
