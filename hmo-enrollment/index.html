@@ -247,7 +247,7 @@ form[hidden],.closed[hidden]{display:none}
     <div class="hero-copy rise">
       <p class="eyebrow">Employee benefits</p>
       <h1>HMO enrollment <span data-year></span></h1>
-      <p class="lede"><strong class="plan-tag">Maxicare Business Essential, Mindanao Access</strong>. Coverage: <strong class="plan-tag" data-coverage></strong>. Mag-enroll o mag-decline by <span data-deadline></span>.</p>
+      <p class="lede"><strong class="plan-tag">Maxicare Business Essential, Mindanao Access</strong>. Coverage: <strong class="plan-tag" data-coverage></strong>. <span id="ledeDeadline">Mag-enroll o mag-decline by <span data-deadline></span>.</span></p>
     </div>
   </div>
 </header>
@@ -299,7 +299,7 @@ form[hidden],.closed[hidden]{display:none}
         <div class="form-head">
           <p class="eyebrow">Enroll</p>
           <h2 class="h3">Ang sagot mo</h2>
-          <p>Kailangan mo ang Employee ID at birthdate mo.</p>
+          <p id="needId">Kailangan mo ang Employee ID at birthdate mo.</p>
         </div>
 
         <form id="find" novalidate>
@@ -431,6 +431,7 @@ form[hidden],.closed[hidden]{display:none}
 const BENEFIT_YEAR = "2027";                               // change these three every year
 const COVERAGE = "January 1 to December 31, 2027";
 const DEADLINE = "Wednesday, December 23";
+const CLOSED = true;                                       // set to false to reopen (and move DEADLINE in Form Tools)
 const COMPANY_CAP = 3000;   // company pays up to this per person per year
 const PAYDAYS_PER_MONTH = 2;
 const PLANS = [             // annual premium and OP inner limit per principal (Maxicare rate sheet, valid Apr 1, 2026)
@@ -466,6 +467,12 @@ document.querySelectorAll("[data-year]").forEach(e => e.textContent = BENEFIT_YE
 document.querySelectorAll("[data-coverage]").forEach(e => e.textContent = COVERAGE);
 document.querySelectorAll("[data-coverage-end]").forEach(e => e.textContent = COVERAGE.split(" to ").pop());
 document.querySelectorAll("[data-deadline]").forEach(e => e.textContent = DEADLINE);
+if (CLOSED) {
+  $("ledeDeadline").textContent = "Sarado na ang enrollment.";
+  $("find").hidden = true;
+  $("needId").hidden = true;
+  $("closedNote").hidden = false;
+}
 document.querySelectorAll("[data-cap]").forEach(e => e.textContent = peso(COMPANY_CAP));
 document.querySelectorAll("[data-bronze-limit]").forEach(e => e.textContent = peso(PLANS.find(p => p.name === "Bronze").limit));
 
